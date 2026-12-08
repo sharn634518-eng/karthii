@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Potlam Biryani | The Royal Andhra Pouch Biryani</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              charcoal: '#0d0f12',
+              card: '#161a20',
+              cardBorder: '#292f3b',
+              saffron: '#e65c00',
+              saffronLight: '#ff7722',
+              gold: '#f59e0b',
+              leaf: '#10b981',
+              leafDark: '#064e3b',
+              chili: '#ef4444'
+            }
+          },
+          fontFamily: {
+            heading: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0f12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a313d;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e65c00;
+    }
+
+    /* Glow & Gradient effects */
+    .hero-glow {
+      background: radial-gradient(circle at 50% 30%, rgba(230, 92, 0, 0.22) 0%, rgba(13, 15, 18, 0) 70%);
+    }
+    .badge-leaf {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    }
+    .badge-potlam {
+      background: linear-gradient(135deg, #e65c00 0%, #b45309 100%);
+    }
+    .glass-nav {
+      background: rgba(13, 15, 18, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-brand-charcoal text-slate-100 font-sans antialiased selection:bg-brand-saffron selection:text-white pb-20 md:pb-0">
+
+  <!-- ================= TOP NOTIFICATION BAR ================= -->
+  <div class="bg-gradient-to-r from-amber-600 via-orange-600 to-emerald-600 text-white text-xs sm:text-sm font-medium py-1.5 px-4 text-center flex items-center justify-center gap-2">
+    <span class="inline-block animate-pulse">🔥</span>
+    <span>Authentic Andhra Clay Pot & Banana Leaf Potlam Biryani | Flat ₹100 Off on orders above ₹699 with code <strong>POTLAM100</strong></span>
+  </div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-brand-cardBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center shadow-lg shadow-orange-950/50 text-white text-xl font-heading group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-fire-burner"></i>
+        </div>
+        <div>
+          <span class="font-heading text-xl sm:text-2xl font-bold tracking-wider text-white block">POTLAM<span class="text-brand-saffron">.</span></span>
+          <span class="text-[10px] tracking-widest uppercase font-semibold text-brand-gold -mt-1 block">Andhra Pouch Biryani</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-brand-gold transition-colors">Our Story</a>
+        <a href="#signature" class="hover:text-brand-gold transition-colors">Speciality</a>
+        <a href="#menu" class="hover:text-brand-gold transition-colors">The Menu</a>
+        <a href="#reviews" class="hover:text-brand-gold transition-colors">Foodie Love</a>
+        <a href="#contact" class="hover:text-brand-gold transition-colors">Outlets</a>
+      </nav>
+
+      <!-- Cart Trigger & CTA -->
+      <div class="flex items-center gap-3">
+        <button id="cartBtn" onclick="toggleCartDrawer(true)" class="relative p-2.5 sm:px-4 sm:py-2 rounded-xl bg-brand-card border border-brand-cardBorder hover:border-brand-saffron transition-all flex items-center gap-2 group">
+          <i class="fa-solid fa-basket-shopping text-brand-gold group-hover:scale-110 transition-transform"></i>
+          <span class="hidden sm:inline font-semibold text-sm">Cart</span>
+          <span id="cartCountBadge" class="bg-brand-saffron text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+        </button>
+
+        <a href="#menu" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 shadow-md shadow-orange-900/40 transition-all active:scale-95">
+          <span>Order Now</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative hero-glow pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-950/40 text-emerald-400 text-xs sm:text-sm font-semibold">
+            <i class="fa-solid fa-leaf text-xs"></i>
+            <span>Wrapped in Fresh Banana Leaf & Delicate Herb Omelette</span>
+          </div>
+
+          <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+            Unfold The Magic Of <br class="hidden sm:block">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-brand-saffron">Andhra Potlam Biryani</span>
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+            Spicy chicken kheema, fiery prawns, or tender mutton chunks, married with aromatic seeraga samba rice, tucked tightly inside a savory egg omelette pouch, and steamed on raw banana leaves to seal in smoky spices.
+          </p>
+
+          <!-- Badges -->
+          <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2 text-xs sm:text-sm text-slate-300">
+            <div class="flex items-center gap-2 bg-brand-card/90 px-3.5 py-2 rounded-lg border border-brand-cardBorder">
+              <i class="fa-solid fa-pepper-hot text-red-500"></i> Authentic Guntur Spices
+            </div>
+            <div class="flex items-center gap-2 bg-brand-card/90 px-3.5 py-2 rounded-lg border border-brand-cardBorder">
+              <i class="fa-solid fa-drumstick-bite text-amber-500"></i> Kheema + Juicy Meat Duo
+            </div>
+            <div class="flex items-center gap-2 bg-brand-card/90 px-3.5 py-2 rounded-lg border border-brand-cardBorder">
+              <i class="fa-solid fa-shield-halved text-emerald-500"></i> Pure Desi Ghee
+            </div>
+          </div>
+
+          <!-- Hero Actions -->
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+            <a href="#menu" class="px-8 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-brand-saffron to-brand-gold shadow-lg shadow-orange-950/80 hover:shadow-orange-700/50 transition-all text-center flex items-center justify-center gap-3">
+              <i class="fa-solid fa-utensils"></i>
+              <span>Explore The Menu</span>
+            </a>
+            <a href="#about" class="px-7 py-3.5 rounded-xl font-semibold text-slate-300 bg-brand-card border border-brand-cardBorder hover:border-slate-500 transition-all text-center flex items-center justify-center gap-2">
+              <i class="fa-solid fa-circle-play text-brand-gold"></i>
+              <span>Why It's Special</span>
+            </a>
+          </div>
+
+          <!-- Social Proof Counter -->
+          <div class="pt-6 border-t border-brand-cardBorder flex items-center justify-center lg:justify-start gap-6">
+            <div>
+              <p class="font-heading text-2xl font-bold text-brand-gold">4.8 ★</p>
+              <p class="text-xs text-slate-400">18,500+ Reviews</p>
+            </div>
+            <div class="h-8 w-px bg-brand-cardBorder"></div>
+            <div>
+              <p class="font-heading text-2xl font-bold text-brand-leaf">30 Mins</p>
+              <p class="text-xs text-slate-400">Piping Hot Delivery</p>
+            </div>
+            <div class="h-8 w-px bg-brand-cardBorder"></div>
+            <div>
+              <p class="font-heading text-2xl font-bold text-white">100%</p>
+              <p class="text-xs text-slate-400">Leaf Steamed</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Visual Card -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <!-- Background Aura -->
+            <div class="absolute -inset-1 bg-gradient-to-r from-orange-600 to-emerald-600 rounded-3xl blur-2xl opacity-30"></div>
+            
+            <div class="relative bg-brand-card border border-brand-cardBorder rounded-3xl overflow-hidden p-3 shadow-2xl">
+              <!-- Dish Visual with SVG presentation -->
+              <div class="relative h-80 sm:h-96 rounded-2xl overflow-hidden bg-gradient-to-b from-stone-900 to-black flex items-center justify-center">
+                <!-- SVG Stylized Food Art for High Fidelity Visuals -->
+                <svg viewBox="0 0 400 400" class="w-full h-full object-cover">
+                  <defs>
+                    <radialGradient id="leafGrad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#15803d" />
+                      <stop offset="100%" stop-color="#052e16" />
+                    </radialGradient>
+                    <radialGradient id="riceGrad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fef08a" />
+                      <stop offset="50%" stop-color="#f59e0b" />
+                      <stop offset="100%" stop-color="#b45309" />
+                    </radialGradient>
+                    <radialGradient id="eggGrad" cx="45%" cy="45%" r="60%">
+                      <stop offset="0%" stop-color="#fde047" />
+                      <stop offset="70%" stop-color="#d97706" />
+                      <stop offset="100%" stop-color="#92400e" />
+                    </radialGradient>
+                  </defs>
+
+                  <!-- Banana Leaf Plate Background -->
+                  <path d="M 20 200 C 20 100 120 40 220 50 C 320 60 380 120 380 220 C 380 320 290 370 190 360 C 80 350 20 300 20 200 Z" fill="url(#leafGrad)" />
+                  <!-- Leaf Veins -->
+                  <path d="M 40 190 Q 200 200 360 210" stroke="#16a34a" stroke-width="3" fill="none" opacity="0.6"/>
+                  <path d="M 120 110 Q 190 190 230 205" stroke="#16a34a" stroke-width="2" fill="none" opacity="0.5"/>
+                  <path d="M 270 130 Q 230 200 280 280" stroke="#16a34a" stroke-width="2" fill="none" opacity="0.5"/>
+                  <path d="M 90 280 Q 170 230 210 200" stroke="#16a34a" stroke-width="2" fill="none" opacity="0.5"/>
+
+                  <!-- Clay Pot Rim Shadow -->
+                  <circle cx="200" cy="205" r="140" fill="#0c0a09" opacity="0.6" />
+
+                  <!-- The Egg Pouch (Potlam) Outer Shell -->
+                  <ellipse cx="200" cy="200" rx="125" ry="110" fill="url(#eggGrad)" />
+                  
+                  <!-- Herb flecks on Omelette -->
+                  <circle cx="150" cy="160" r="3" fill="#15803d" />
+                  <circle cx="230" cy="150" r="2.5" fill="#15803d" />
+                  <circle cx="180" cy="230" r="3" fill="#15803d" />
+                  <circle cx="250" cy="220" r="2" fill="#dc2626" />
+                  <circle cx="160" cy="210" r="2" fill="#dc2626" />
+
+                  <!-- Potlam Center Burst / Cut showing Fragrant Biryani -->
+                  <ellipse cx="200" cy="195" rx="75" ry="60" fill="url(#riceGrad)" />
+
+                  <!-- Meat pieces & Fried Onions inside -->
+                  <rect x="180" y="180" width="22" height="18" rx="5" fill="#78350f" transform="rotate(15 180 180)" />
+                  <rect x="210" y="195" width="20" height="15" rx="4" fill="#991b1b" transform="rotate(-20 210 195)" />
+                  <ellipse cx="170" cy="195" rx="9" ry="6" fill="#ca8a04" />
+                  <ellipse cx="225" cy="180" rx="8" ry="5" fill="#ea580c" />
+                  
+                  <!-- Fried Cashews -->
+                  <path d="M 195 170 C 190 165 198 160 205 163 C 210 165 208 174 200 172 Z" fill="#fef08a" />
+                  <path d="M 165 180 C 160 176 166 172 171 175 C 176 177 174 185 168 183 Z" fill="#fef08a" />
+                  
+                  <!-- Coriander Sprig on Top -->
+                  <path d="M 195 190 Q 200 175 205 180 Q 215 175 205 195 Z" fill="#22c55e" />
+                </svg>
+
+                <!-- Floating tags -->
+                <div class="absolute top-4 left-4 bg-black/75 backdrop-blur-md border border-amber-500/30 px-3 py-1.5 rounded-full flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+                  <span class="text-xs font-bold text-amber-300">Potlam Chicken Kheema Spl</span>
+                </div>
+
+                <div class="absolute bottom-4 right-4 bg-emerald-950/90 backdrop-blur-md border border-emerald-500/40 text-emerald-300 px-3 py-1 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-lg">
+                  <i class="fa-solid fa-award"></i>
+                  <span>Chef's Master Secret</span>
+                </div>
+              </div>
+
+              <!-- Mini Detail Bar -->
+              <div class="p-4 bg-brand-charcoal/80 rounded-xl mt-3 flex items-center justify-between border border-brand-cardBorder">
+                <div>
+                  <h4 class="font-bold text-white text-sm">Guntur Mirchi & Kheema Pouch</h4>
+                  <p class="text-xs text-slate-400">Serves 1-2 | Steamed with whole spices</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs text-slate-400 line-through">₹449</span>
+                  <span class="block text-lg font-bold text-brand-gold">₹379</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE STORY SECTION ================= -->
+  <section id="about" class="py-20 bg-brand-charcoal border-t border-b border-brand-cardBorder relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-brand-saffron font-bold text-xs uppercase tracking-widest">A Treasured Andhra Culinary Art</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white">What is a 'Potlam' Biryani?</h2>
+        <div class="w-16 h-1 bg-brand-gold mx-auto rounded-full"></div>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          'Potlam' literally translates to a small parcel or pouch. Unlike standard dum biryani, Potlam Biryani is an artisan style popularized in coastal Andhra & Rayalaseema dhabas that turns biryani into an aromatic surprise.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Step 1 -->
+        <div class="bg-brand-card border border-brand-cardBorder hover:border-brand-saffron/50 p-6 rounded-2xl transition-all hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-orange-950/60 border border-orange-500/30 flex items-center justify-center text-brand-gold text-xl mb-5">
+            <i class="fa-solid fa-egg"></i>
+          </div>
+          <h3 class="font-heading text-lg font-bold text-white mb-2">1. The Golden Omelette Cradle</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            A razor-thin, fluffy masala omelette is cast on a sizzling iron tawa with fresh green chilies, cilantro, and crushed pepper to serve as the culinary cocoon.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-brand-card border border-brand-cardBorder hover:border-brand-saffron/50 p-6 rounded-2xl transition-all hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-red-950/60 border border-red-500/30 flex items-center justify-center text-red-400 text-xl mb-5">
+            <i class="fa-solid fa-mortar-pestle"></i>
+          </div>
+          <h3 class="font-heading text-lg font-bold text-white mb-2">2. Double-Spiced Kheema Filling</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Fragrant spiced biryani rice is tossed with rich minced chicken kheema and pan-roasted spiced pieces (mutton, prawns, or paneer) before being tucked neatly into the pouch.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-brand-card border border-brand-cardBorder hover:border-brand-saffron/50 p-6 rounded-2xl transition-all hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center text-brand-leaf text-xl mb-5">
+            <i class="fa-solid fa-leaf"></i>
+          </div>
+          <h3 class="font-heading text-lg font-bold text-white mb-2">3. Banana Leaf Dum Infusion</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            The parcel is enveloped tightly inside a tenderized banana leaf and subjected to gentle earthen steam. The leaf yields rich phytonutrients and an unforgettable smoky earthy scent.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE MENU SECTION ================= -->
+  <section id="menu" class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Title -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div>
+          <span class="text-brand-gold font-bold text-xs uppercase tracking-widest">Handcrafted Delicacies</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mt-1">Our Signature Menu</h2>
+          <p class="text-slate-400 text-sm mt-1">Freshly prepared in small batches. Served with Mirchi ka Salan & Onion Raita.</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" id="filterContainer">
+          <button onclick="filterCategory('all')" class="filter-btn active-filter px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border border-brand-cardBorder bg-brand-saffron text-white shadow-md">
+            All Items
+          </button>
+          <button onclick="filterCategory('potlam')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border border-brand-cardBorder bg-brand-card text-slate-300 hover:text-white">
+            Potlam Specials
+          </button>
+          <button onclick="filterCategory('seafood')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border border-brand-cardBorder bg-brand-card text-slate-300 hover:text-white">
+            Prawns & Mutton
+          </button>
+          <button onclick="filterCategory('veg')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border border-brand-cardBorder bg-brand-card text-slate-300 hover:text-white">
+            Pure Veg & Paneer
+          </button>
+          <button onclick="filterCategory('sides')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border border-brand-cardBorder bg-brand-card text-slate-300 hover:text-white">
+            Starters & Combos
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Grid -->
+      <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by JavaScript dynamically -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= TASTE GUARANTEE BANNER ================= -->
+  <section class="py-12 bg-gradient-to-r from-orange-950/40 via-amber-950/20 to-emerald-950/30 border-y border-brand-cardBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="p-4 space-y-1">
+          <i class="fa-solid fa-leaf text-2xl text-brand-leaf mb-2"></i>
+          <h4 class="font-bold text-white text-base">Eco Banana Leaves</h4>
+          <p class="text-xs text-slate-400">Zero plastic packaging used</p>
+        </div>
+        <div class="p-4 space-y-1">
+          <i class="fa-solid fa-temperature-arrow-up text-2xl text-brand-gold mb-2"></i>
+          <h4 class="font-bold text-white text-base">Insulated Thermal Pouch</h4>
+          <p class="text-xs text-slate-400">Delivered burning warm</p>
+        </div>
+        <div class="p-4 space-y-1">
+          <i class="fa-solid fa-fire text-2xl text-red-500 mb-2"></i>
+          <h4 class="font-bold text-white text-base">Guntur Chilli Heat</h4>
+          <p class="text-xs text-slate-400">Customizable spice level</p>
+        </div>
+        <div class="p-4 space-y-1">
+          <i class="fa-solid fa-motorcycle text-2xl text-brand-saffron mb-2"></i>
+          <h4 class="font-bold text-white text-base">Direct Kitchen Dispatch</h4>
+          <p class="text-xs text-slate-400">Fresh off the tawa to doorstep</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REVIEWS SECTION ================= -->
+  <section id="reviews" class="py-20 bg-brand-charcoal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-brand-saffron font-bold text-xs uppercase tracking-widest">Real Biryani Lovers</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mt-1">What Hyderabad & Bengaluru Say</h2>
+        <p class="text-slate-400 text-sm mt-2">Over 1,00,000+ Potlams unwrapped across South India.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Review 1 -->
+        <div class="bg-brand-card border border-brand-cardBorder p-6 rounded-2xl flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex text-amber-400 text-sm gap-1">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-slate-300 text-sm italic leading-relaxed">
+              "The moment you untie the thread and slice the egg pouch, the steam hits you with that intense aroma of mutton ghee roast and banana leaf. Truly the best Potlam Biryani I've tasted!"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-6 border-t border-brand-cardBorder mt-4">
+            <div class="w-10 h-10 rounded-full bg-orange-700/60 font-bold flex items-center justify-center text-white text-sm">AK</div>
+            <div>
+              <h5 class="text-white text-sm font-semibold">Anand Kulkarni</h5>
+              <p class="text-xs text-slate-400">Food Vlogger, Hyderabad</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-brand-card border border-brand-cardBorder p-6 rounded-2xl flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex text-amber-400 text-sm gap-1">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-slate-300 text-sm italic leading-relaxed">
+              "The Prawns Kheema Potlam Biryani is pure indulgence. Juicy, slightly tangy with Andhra spices, and the spicy salan on the side takes it to another level. Repeat customer for sure."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-6 border-t border-brand-cardBorder mt-4">
+            <div class="w-10 h-10 rounded-full bg-emerald-700/60 font-bold flex items-center justify-center text-white text-sm">SP</div>
+            <div>
+              <h5 class="text-white text-sm font-semibold">Swapna Praveen</h5>
+              <p class="text-xs text-slate-400">Software Architect, Bengaluru</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-brand-card border border-brand-cardBorder p-6 rounded-2xl flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex text-amber-400 text-sm gap-1">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <p class="text-slate-300 text-sm italic leading-relaxed">
+              "Even the Paneer Veg Potlam wrapped in leafy pouch surprised me! Generous portion size, crispy onions, and totally genuine Andhra style spice without causing acidity."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-6 border-t border-brand-cardBorder mt-4">
+            <div class="w-10 h-10 rounded-full bg-amber-700/60 font-bold flex items-center justify-center text-white text-sm">VR</div>
+            <div>
+              <h5 class="text-white text-sm font-semibold">Vikram Reddy</h5>
+              <p class="text-xs text-slate-400">Entrepreneur, Vijayawada</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT & LOCATION SECTION ================= -->
+  <section id="contact" class="py-20 bg-brand-charcoal border-t border-brand-cardBorder relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-brand-gold font-bold text-xs uppercase tracking-widest">Visit or Order Direct</span>
+          <h2 class="font-heading text-3xl font-bold text-white">Cloud Kitchen & Flagship Outlets</h2>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Craving for a family gathering, late night shift, or festival party? We take bulk catering and express deliveries directly through our WhatsApp hotline.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-brand-card border border-brand-cardBorder flex items-center justify-center text-brand-gold shrink-0">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <h5 class="text-white font-semibold text-sm">Flagship Kitchen:</h5>
+                <p class="text-xs text-slate-400">Road No. 36, Jubilee Hills, Hyderabad - 500033</p>
+                <p class="text-xs text-slate-400 mt-0.5">Outlet 2: Indiranagar 100ft Road, Bengaluru - 560038</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-brand-card border border-brand-cardBorder flex items-center justify-center text-brand-leaf shrink-0">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div>
+                <h5 class="text-white font-semibold text-sm">Operating Hours:</h5>
+                <p class="text-xs text-slate-400">Lunch: 11:30 AM – 4:00 PM</p>
+                <p class="text-xs text-slate-400">Dinner & Late Night: 6:30 PM – 1:30 AM</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-brand-card border border-brand-cardBorder flex items-center justify-center text-brand-saffron shrink-0">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>
+                <h5 class="text-white font-semibold text-sm">Phone & WhatsApp Hotline:</h5>
+                <p class="text-xs text-slate-400">+91 98765 43210 / +91 91234 56789</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a href="https://wa.me/919876543210?text=Hello%20Potlam%20Biryani!%20I%20would%20like%20to%20place%20an%20order." target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-3 rounded-xl font-bold text-sm shadow-lg shadow-emerald-950 transition-all">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Quick Order on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Table Reservation / Quick Inquiry Box -->
+        <div class="lg:col-span-7 bg-brand-card border border-brand-cardBorder p-6 sm:p-8 rounded-3xl relative">
+          <h3 class="font-heading text-xl font-bold text-white mb-2">Book a Potlam Feast / Bulk Order</h3>
+          <p class="text-xs text-slate-400 mb-6">Planning a birthday bash or corporate treat? Get fresh pots packaged in authentic clay urns.</p>
+
+          <form id="cateringForm" onsubmit="handleCateringSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Your Name</label>
+                <input type="text" required placeholder="e.g. Rahul Varma" class="w-full bg-brand-charcoal border border-brand-cardBorder rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-saffron">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Mobile Number</label>
+                <input type="tel" required placeholder="10-digit number" class="w-full bg-brand-charcoal border border-brand-cardBorder rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-saffron">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Number of People / Portions</label>
+                <select class="w-full bg-brand-charcoal border border-brand-cardBorder rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-saffron">
+                  <option>Small Party (5 - 10 packs)</option>
+                  <option>Family Gathering (10 - 25 packs)</option>
+                  <option>Mega Event (25+ packs in Clay Pots)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Preferred Date & Time</label>
+                <input type="datetime-local" class="w-full bg-brand-charcoal border border-brand-cardBorder rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-saffron">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Special Preferences (e.g., Less spicy, more Kheema)</label>
+              <textarea rows="2" placeholder="Let us know any custom request..." class="w-full bg-brand-charcoal border border-brand-cardBorder rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-saffron"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-gradient-to-r from-brand-saffron to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold rounded-xl text-sm transition-all shadow-lg shadow-orange-950">
+              Submit Party Request
+            </button>
+            <p id="cateringSuccessMsg" class="hidden text-emerald-400 text-xs text-center font-semibold pt-1">
+              ✓ Thanks! Our Catering Captain will call you within 15 minutes.
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-black text-slate-400 text-xs py-10 border-t border-brand-cardBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-brand-saffron flex items-center justify-center text-white font-heading font-bold">P</div>
+        <span class="font-heading text-lg font-bold text-white tracking-wider">POTLAM BIRYANI</span>
+      </div>
+      <p class="text-center md:text-left">© 2026 Potlam Biryani Handcrafted Foods Pvt. Ltd. All rights reserved. Trademarks & recipes protected.</p>
+      <div class="flex items-center gap-4 text-base text-slate-300">
+        <a href="#" class="hover:text-brand-gold"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="hover:text-brand-gold"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" class="hover:text-brand-gold"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SLIDE-OUT CART DRAWER ================= -->
+  <div id="cartDrawerBackdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 transition-opacity duration-300 opacity-0 pointer-events-none"></div>
+
+  <div id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-brand-card border-l border-brand-cardBorder z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    
+    <!-- Cart Header -->
+    <div class="p-5 border-b border-brand-cardBorder flex items-center justify-between bg-brand-charcoal">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-basket-shopping text-brand-gold"></i>
+        <h3 class="font-heading text-lg font-bold text-white">Your Potlam Box</h3>
+        <span id="cartDrawerItemCount" class="text-xs bg-brand-saffron text-white px-2 py-0.5 rounded-full font-bold">0</span>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-brand-cardBorder transition-colors">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Cart Items Scrollable List -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Items dynamically populated -->
+      <div id="emptyCartNotice" class="text-center py-16 space-y-3">
+        <div class="w-16 h-16 rounded-full bg-brand-cardBorder mx-auto flex items-center justify-center text-slate-400 text-2xl">
+          <i class="fa-solid fa-utensils"></i>
+        </div>
+        <h4 class="font-semibold text-white">Your leaf is empty</h4>
+        <p class="text-xs text-slate-400 max-w-xs mx-auto">Add some sizzling Kheema, Mutton, or Paneer Potlam Biryani from our menu!</p>
+        <button onclick="toggleCartDrawer(false)" class="mt-2 text-xs font-bold text-brand-gold uppercase tracking-wider hover:underline">Browse Menu</button>
+      </div>
+    </div>
+
+    <!-- Bill Summary & Checkout -->
+    <div id="cartFooter" class="p-5 border-t border-brand-cardBorder bg-brand-charcoal space-y-3">
+      <!-- Bill Breakdown -->
+      <div class="space-y-1.5 text-xs text-slate-300">
+        <div class="flex justify-between">
+          <span>Item Subtotal</span>
+          <span id="subtotalDisplay">₹0</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Taxes & GST (5%)</span>
+          <span id="gstDisplay">₹0</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Packaging & Banana Leaf Steam</span>
+          <span class="text-emerald-400">FREE</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Express Delivery</span>
+          <span id="deliveryDisplay">₹30</span>
+        </div>
+        <div class="border-t border-brand-cardBorder pt-2 flex justify-between font-bold text-base text-white">
+          <span>Grand Total</span>
+          <span id="grandTotalDisplay" class="text-brand-gold">₹0</span>
+        </div>
+      </div>
+
+      <!-- Payment Choice Toggle -->
+      <div class="pt-2">
+        <label class="block text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-1.5">Payment Method</label>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-brand-cardBorder bg-brand-card cursor-pointer hover:border-brand-gold">
+            <input type="radio" name="paymentOption" value="UPI" checked class="text-brand-saffron accent-orange-500">
+            <span class="text-xs font-semibold text-white">Instant UPI / QR</span>
+          </label>
+          <label class="flex items-center gap-2 p-2 rounded-xl border border-brand-cardBorder bg-brand-card cursor-pointer hover:border-brand-gold">
+            <input type="radio" name="paymentOption" value="COD" class="text-brand-saffron accent-orange-500">
+            <span class="text-xs font-semibold text-white">Cash on Delivery</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <button onclick="handleCheckout()" id="checkoutBtn" disabled class="w-full py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-brand-saffron to-brand-gold hover:from-orange-500 hover:to-amber-500 transition-all shadow-lg shadow-orange-950 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+        <span>Proceed to Checkout</span>
+        <i class="fa-solid fa-arrow-right text-xs"></i>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ================= FLOATING MOBILE FOOTER BAR ================= -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-30 glass-nav border-t border-brand-cardBorder px-4 py-2.5 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="text-xs text-slate-400">Cart Total:</span>
+      <span id="mobileBarTotal" class="font-bold text-brand-gold text-base">₹0</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="toggleCartDrawer(true)" class="bg-brand-card border border-brand-cardBorder px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 text-white">
+        <i class="fa-solid fa-basket-shopping text-brand-gold"></i>
+        <span id="mobileCartCount">0</span>
+      </button>
+      <a href="#menu" class="bg-gradient-to-r from-orange-600 to-amber-600 text-white px-4 py-2 rounded-xl text-xs font-bold">
+        Order Now
+      </a>
+    </div>
+  </div>
+
+  <!-- ================= ORDER SUCCESS MODAL ================= -->
+  <div id="successModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md px-4 hidden">
+    <div class="bg-brand-card border border-brand-cardBorder max-w-sm w-full p-6 rounded-3xl text-center space-y-4 shadow-2xl">
+      <div class="w-16 h-16 rounded-full bg-emerald-950 border border-emerald-500/40 text-brand-leaf mx-auto flex items-center justify-center text-3xl animate-bounce">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="font-heading text-xl font-bold text-white">Potlam is Getting Steamed!</h3>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Your order has been received by our kitchen master. Your fragrant banana leaf parcel will be delivered in approx <strong class="text-brand-gold">30-35 mins</strong>.
+      </p>
+      <div class="bg-brand-charcoal p-3 rounded-xl border border-brand-cardBorder text-left text-xs space-y-1">
+        <div class="flex justify-between">
+          <span class="text-slate-400">Order ID:</span>
+          <span class="text-white font-mono" id="modalOrderId">#PTL-8392</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Paid via:</span>
+          <span class="text-white font-semibold" id="modalPaymentType">UPI (GooglePay)</span>
+        </div>
+      </div>
+      <button onclick="closeSuccessModal()" class="w-full py-2.5 bg-brand-cardBorder hover:bg-slate-700 text-white text-xs font-bold rounded-xl transition-colors">
+        Close & Enjoy
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // Menu Data Repository
+    const menuItems = [
+      {
+        id: 'ptl-chk-1',
+        title: 'Chicken Kheema Potlam Biryani',
+        category: 'potlam',
+        price: 369,
+        originalPrice: 429,
+        spiceLevel: 3, // 1 to 3
+        isVeg: false,
+        tag: 'Bestseller',
+        description: 'Tender chicken minced keema spiced with Guntur chillies, wrapped inside a fluffy egg omelette and steamed in a fresh plantain pouch.',
+        rating: 4.9
+      },
+      {
+        id: 'ptl-mut-2',
+        title: 'Royal Mutton Fry Potlam Biryani',
+        category: 'seafood',
+        price: 469,
+        originalPrice: 549,
+        spiceLevel: 3,
+        isVeg: false,
+        tag: 'Chef Signature',
+        description: 'Slow-cooked succulent mutton pieces simmered in caramelized shallots, wrapped with seeraga samba rice inside the signature herb omelette.',
+        rating: 4.9
+      },
+      {
+        id: 'ptl-prw-3',
+        title: 'Kakinada Prawns Potlam Biryani',
+        category: 'seafood',
+        price: 439,
+        originalPrice: 499,
+        spiceLevel: 2,
+        isVeg: false,
+        tag: 'Coastal Hit',
+        description: 'Tiger prawns pan-roasted in black pepper and curry leaf butter, enclosed in our steamed egg potlam with fragrant masala rice.',
+        rating: 4.8
+      },
+      {
+        id: 'ptl-pan-4',
+        title: 'Paneer Makhana Leaf Potlam',
+        category: 'veg',
+        price: 319,
+        originalPrice: 369,
+        spiceLevel: 2,
+        isVeg: true,
+        tag: 'Pure Veg Special',
+        description: 'Charred paneer cubes and popped lotus seeds infused with Andhra green masala, sealed securely in a double banana-leaf steam parcel.',
+        rating: 4.7
+      },
+      {
+        id: 'ptl-chk-spc',
+        title: 'Guntur Spicy Roast Kheema Potlam',
+        category: 'potlam',
+        price: 389,
+        originalPrice: 449,
+        spiceLevel: 3,
+        isVeg: false,
+        tag: 'Extra Fiery',
+        description: 'Extra fiery Andhra red chili seasoning with fried cashews, boneless roasted chicken chunks, and aromatic rice envelope.',
+        rating: 4.8
+      },
+      {
+        id: 'ptl-com-5',
+        title: 'Potlam Feast Combo for Two',
+        category: 'sides',
+        price: 699,
+        originalPrice: 849,
+        spiceLevel: 2,
+        isVeg: false,
+        tag: 'Value Combo',
+        description: '1 Chicken Kheema Potlam + 1 Chicken 65 Starter + 2 Thums Up (250ml) + Extra Mirchi Ka Salan & Double Raita.',
+        rating: 4.9
+      },
+      {
+        id: 'ptl-str-6',
+        title: 'Crispy Rayalaseema Chicken 65',
+        category: 'sides',
+        price: 249,
+        originalPrice: 289,
+        spiceLevel: 3,
+        isVeg: false,
+        tag: 'Crunchy Starter',
+        description: 'Boneless chicken bites marinated with ground spices, deep fried with crunchy curry leaves and tossed with green chillies.',
+        rating: 4.7
+      },
+      {
+        id: 'ptl-veg-mix',
+        title: 'Mushroom & Corn Banana Leaf Dum',
+        category: 'veg',
+        price: 299,
+        originalPrice: 349,
+        spiceLevel: 1,
+        isVeg: true,
+        tag: 'Mild & Fragrant',
+        description: 'Fresh button mushrooms, tender sweet corn, and minty basmati steamed in fragrant leaves with pure cow ghee.',
+        rating: 4.6
+      }
+    ];
+
+    // State Management
+    let cart = [];
+
+    // Render Menu Items
+    function renderMenu(itemsToRender) {
+      const container = document.getElementById('menuGrid');
+      container.innerHTML = '';
+
+      itemsToRender.forEach(item => {
+        const spiceChilies = '<i class="fa-solid fa-pepper-hot text-red-500"></i>'.repeat(item.spiceLevel);
+        const vegIcon = item.isVeg 
+          ? '<span class="inline-flex items-center justify-center border border-emerald-500 w-4 h-4 rounded-sm"><span class="w-2 h-2 rounded-full bg-emerald-500"></span></span>'
+          : '<span class="inline-flex items-center justify-center border border-red-500 w-4 h-4 rounded-sm"><span class="w-2 h-2 rounded-full bg-red-500"></span></span>';
+
+        const card = document.createElement('div');
+        card.className = "bg-brand-card border border-brand-cardBorder hover:border-brand-saffron/60 transition-all duration-300 rounded-3xl p-5 flex flex-col justify-between group shadow-lg";
+
+        card.innerHTML = `
+          <div>
+            <!-- Top Badges -->
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                ${vegIcon}
+                <span class="text-xs font-semibold text-slate-300">${item.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}</span>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-brand-gold border border-amber-500/30">
+                ${item.tag}
+              </span>
+            </div>
+
+            <!-- Title & Spice -->
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-heading text-lg font-bold text-white group-hover:text-brand-gold transition-colors">
+                ${item.title}
+              </h3>
+            </div>
+
+            <!-- Rating & Heat -->
+            <div class="flex items-center gap-3 my-2 text-xs">
+              <span class="text-amber-400 font-bold flex items-center gap-1">
+                <i class="fa-solid fa-star text-[10px]"></i> ${item.rating}
+              </span>
+              <span class="text-slate-500">•</span>
+              <span class="text-slate-300 flex items-center gap-1" title="Spice Heat Level">
+                Heat: ${spiceChilies}
+              </span>
+            </div>
+
+            <!-- Description -->
+            <p class="text-slate-400 text-xs leading-relaxed mt-2 line-clamp-3">
+              ${item.description}
+            </p>
+          </div>
+
+          <!-- Price & Add to Cart -->
+          <div class="pt-5 mt-4 border-t border-brand-cardBorder flex items-center justify-between">
+            <div>
+              <span class="text-xs text-slate-500 line-through">₹${item.originalPrice}</span>
+              <div class="font-heading text-xl font-bold text-white">₹${item.price}</div>
+            </div>
+
+            <button onclick="addToCart('${item.id}')" class="px-4 py-2 rounded-xl bg-brand-charcoal hover:bg-brand-saffron text-brand-gold hover:text-white border border-brand-cardBorder hover:border-brand-saffron transition-all font-semibold text-xs flex items-center gap-2 active:scale-95 shadow">
+              <i class="fa-solid fa-plus text-[10px]"></i>
+              <span>Add to Leaf</span>
+            </button>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    // Category Filter Handler
+    function filterCategory(cat) {
+      // update active button state
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-brand-saffron', 'text-white', 'shadow-md');
+        btn.classList.add('bg-brand-card', 'text-slate-300');
+      });
+
+      event.currentTarget.classList.add('bg-brand-saffron', 'text-white', 'shadow-md');
+      event.currentTarget.classList.remove('bg-brand-card', 'text-slate-300');
+
+      if (cat === 'all') {
+        renderMenu(menuItems);
+      } else {
+        const filtered = menuItems.filter(item => item.category === cat);
+        renderMenu(filtered);
+      }
+    }
+
+    // Cart Management
+    function addToCart(itemId) {
+      const existing = cart.find(i => i.id === itemId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        const product = menuItems.find(i => i.id === itemId);
+        if (product) {
+          cart.push({
+            id: product.id,
+            title: product.title,
+            price: product.price,
+            isVeg: product.isVeg,
+            quantity: 1
+          });
+        }
+      }
+      updateCartUI();
+      // Optional: automatically reveal drawer on first item
+      if (cart.length === 1 && cart[0].quantity === 1) {
+        toggleCartDrawer(true);
+      }
+    }
+
+    function changeQuantity(itemId, delta) {
+      const item = cart.find(i => i.id === itemId);
+      if (!item) return;
+
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        cart = cart.filter(i => i.id !== itemId);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countBadges = [
+        document.getElementById('cartCountBadge'),
+        document.getElementById('cartDrawerItemCount'),
+        document.getElementById('mobileCartCount')
+      ];
+      
+      const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+      countBadges.forEach(badge => {
+        if (badge) badge.innerText = totalCount;
+      });
+
+      const container = document.getElementById('cartItemsContainer');
+      const emptyNotice = document.getElementById('emptyCartNotice');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      if (cart.length === 0) {
+        container.innerHTML = '';
+        container.appendChild(emptyNotice);
+        emptyNotice.classList.remove('hidden');
+        checkoutBtn.disabled = true;
+
+        document.getElementById('subtotalDisplay').innerText = '₹0';
+        document.getElementById('gstDisplay').innerText = '₹0';
+        document.getElementById('deliveryDisplay').innerText = '₹0';
+        document.getElementById('grandTotalDisplay').innerText = '₹0';
+        document.getElementById('mobileBarTotal').innerText = '₹0';
+        return;
+      }
+
+      emptyNotice.classList.add('hidden');
+      checkoutBtn.disabled = false;
+      container.innerHTML = '';
+
+      let subtotal = 0;
+
+      cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        subtotal += itemTotal;
+
+        const row = document.createElement('div');
+        row.className = "p-3.5 bg-brand-charcoal rounded-2xl border border-brand-cardBorder flex items-center justify-between gap-3";
+        row.innerHTML = `
+          <div class="flex-1">
+            <h5 class="text-xs font-bold text-white leading-snug">${item.title}</h5>
+            <span class="text-xs text-brand-gold font-semibold">₹${item.price} each</span>
+          </div>
+
+          <div class="flex items-center gap-2 bg-brand-card px-2 py-1 rounded-xl border border-brand-cardBorder">
+            <button onclick="changeQuantity('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center text-slate-300 hover:text-white text-xs font-bold">
+              <i class="fa-solid fa-minus text-[10px]"></i>
+            </button>
+            <span class="text-xs font-bold text-white w-4 text-center">${item.quantity}</span>
+            <button onclick="changeQuantity('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center text-slate-300 hover:text-white text-xs font-bold">
+              <i class="fa-solid fa-plus text-[10px]"></i>
+            </button>
+          </div>
+
+          <div class="text-right font-bold text-sm text-white w-14">
+            ₹${itemTotal}
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      // Calculations
+      const gst = Math.round(subtotal * 0.05);
+      const delivery = subtotal > 500 ? 0 : 35;
+      const grandTotal = subtotal + gst + delivery;
+
+      document.getElementById('subtotalDisplay').innerText = `₹${subtotal}`;
+      document.getElementById('gstDisplay').innerText = `₹${gst}`;
+      document.getElementById('deliveryDisplay').innerText = delivery === 0 ? 'FREE' : `₹${delivery}`;
+      document.getElementById('grandTotalDisplay').innerText = `₹${grandTotal}`;
+      document.getElementById('mobileBarTotal').innerText = `₹${grandTotal}`;
+    }
+
+    // Toggle Slide-out Drawer
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartDrawerBackdrop');
+
+      if (open) {
+        backdrop.classList.remove('pointer-events-none', 'opacity-0');
+        backdrop.classList.add('opacity-100');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.remove('opacity-100');
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    // Checkout Handling
+    function handleCheckout() {
+      if (cart.length === 0) return;
+
+      const paymentMethod = document.querySelector('input[name="paymentOption"]:checked').value;
+      const randomOrderId = '#POTLAM-' + Math.floor(1000 + Math.random() * 9000);
+
+      document.getElementById('modalOrderId').innerText = randomOrderId;
+      document.getElementById('modalPaymentType').innerText = paymentMethod === 'UPI' ? 'UPI (Google Pay / PhonePe)' : 'Cash on Delivery (COD)';
+
+      // Close drawer & open success modal
+      toggleCartDrawer(false);
+      const modal = document.getElementById('successModal');
+      modal.classList.remove('hidden');
+
+      // Clear Cart
+      cart = [];
+      updateCartUI();
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('successModal').classList.add('hidden');
+    }
+
+    function handleCateringSubmit(e) {
+      e.preventDefault();
+      const msg = document.getElementById('cateringSuccessMsg');
+      msg.classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => {
+        msg.classList.add('hidden');
+      }, 5000);
+    }
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMenu(menuItems);
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
